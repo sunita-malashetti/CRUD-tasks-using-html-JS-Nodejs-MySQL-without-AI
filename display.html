@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Output & Popup Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; line-height: 1.6; }
+    button { padding: 8px 14px; margin: 5px 5px 15px 0; cursor: pointer; }
+    #display-box { padding: 15px; border: 2px solid #333; background: #f9f9f9; min-height: 40px; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Popup Playground</h2>
+
+  <!-- 1. DISPLAY ON WEBPAGE -->
+  <h3>1. Display Inside HTML Element</h3>
+  <button onclick="showText()">Test textContent (Safe)</button>
+  <button onclick="showHTML()">Test innerHTML (Bold HTML)</button>
+  <div id="display-box">Output will appear here...</div>
+
+  <!-- 2. POPUP DIALOGS -->
+  <h3>2. Interactive Popups</h3>
+  <button onclick="testAlert()">Test alert()</button>
+  <button onclick="testConfirm()">Test confirm()</button>
+  <button onclick="testPrompt()">Test prompt()</button>
+
+  <!-- 3. CONSOLE & DOCUMENT.WRITE -->
+  <h3>3. Developer & Testing Tools</h3>
+  <button onclick="testConsole()">Test console.log() (Press F12)</button>
+  <button onclick="testDocWrite()">Test document.write() (Clears Page!)</button>
+
+  <script>
+    const box = document.getElementById("display-box");
+
+    // 1A. textContent: Displays plain text safely
+    function showText() {
+      box.textContent = "Hello! This is plain text using textContent.";
+    }
+
+    // 1B. innerHTML: Parses and renders HTML tags
+    function showHTML() {
+      box.innerHTML = "Hello! This is <strong>bold HTML</strong> using innerHTML.";
+    }
+
+    // 2A. alert(): Simple message popup
+    function testAlert() {
+      alert("This is an alert() box! Click OK to continue.");
+    }
+
+    // 2B. confirm(): Returns true (OK) or false (Cancel)
+    function testConfirm() {
+      let userChoice = confirm("Do you want to proceed with this action?");
+      if (userChoice) {
+        box.textContent = "Result: You clicked OK (true)";
+      } else {
+        box.textContent = "Result: You clicked Cancel (false)";
+      }
+    }
+
+    // 2C. prompt(): Returns user input as a String (or null if canceled)
+    function testPrompt() {
+      let name = prompt("What is your name?", "Student");
+      let ageInput = prompt("Enter your age:");
+
+      if (name !== null && ageInput !== null) {
+        // Convert string input to a number before adding
+        let nextYearAge = Number(ageInput) + 1;
+        box.innerHTML = `Welcome, <b>${name}</b>! Next year you will be <b>${nextYearAge}</b>.`;
+      } else {
+        box.textContent = "Prompt was canceled.";
+      }
+    }
+
+    // 3A. console.log(): Prints to Browser DevTools (Right-click -> Inspect -> Console)
+    function testConsole() {
+      const sampleUser = { name: "Alex", role: "Developer" };
+      console.log("String output:", "Testing console.log");
+      console.log("Object output:", sampleUser);
+      box.textContent = "Check your browser Console (Press F12 -> Console tab)!";
+    }
+
+    // 3B. document.write(): Overwrites the whole page if run after load
+    function testDocWrite() {
+      document.write("<h1>Page Overwritten!</h1><p>Refresh the browser (F5) to bring the buttons back.</p>");
+    }
+  </script>
+
+</body>
+</html>
