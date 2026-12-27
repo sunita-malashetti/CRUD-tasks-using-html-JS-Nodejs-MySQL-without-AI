@@ -1,14 +1,33 @@
 <html>
+  <head>
+    <title>CRUD Tasks using HTML JS NodeJS MySQL</title>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <form method="post" id="regId" onsubmit="return ValidateForm(event)">
+        <input type="text" name="firstname" id ="firstName" placeholder="First Name"> <br><br>
+        <input type="text" name="lastname" id ="lastName" placeholder="Last Name"><br><br>
+        <input type="email" name="emailID" id ="emailID" placeholder="Email ID"><br> <br>
+        <input type="password" name ="password" id ="password" placeholder="Password"><br><br>
+        <input type="submit" value="Submit"><br>
+    </form>
+
+    <p><a href="user.html">View registered users</a></p>
+
+  </body>
+</html>
+
+<!-- <html>
 
 <head>
     <title>CRUD task using html js nodejs mysql without AI</title>
     <script src="script.js"></script>
 </head>
 <body>
-    <form method="post" id="regId" onsubmit="return validateForm()">
-        <input type="text" name="firstname" id="firstName" placeholder="firstname"><br>
-        <input type="text" name="lastname" id="lastname" placeholder="lastname"><br>
-        <input type="email" name="emailID"  id="emailID" placeholder="emailid"><br>
+    <form method="post" id="regId" onsubmit="return validateForm(event)">
+        <input type="text" name="firstName" id="firstName" placeholder="firstname"><br>
+        <input type="text" name="lastName" id="lastName" placeholder="lastname"><br>
+        <input type="email" name="emailId"  id="emailId" placeholder="emailid"><br>
         <input type="password" name="password" id="password"  placeholder="password"><br>
         <input type="submit" name="submit" value="submit"><br>
     
@@ -16,4 +35,4 @@
 
     </body>
 
-</html>
+</html> -->
