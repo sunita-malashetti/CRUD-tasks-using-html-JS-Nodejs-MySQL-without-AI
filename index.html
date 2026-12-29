@@ -1,38 +1,128 @@
-<html>
-  <head>
-    <title>CRUD Tasks using HTML JS NodeJS MySQL</title>
-    <script src="script.js"></script>
-  </head>
-  <body>
-    <form method="post" id="regId" onsubmit="return ValidateForm(event)">
-        <input type="text" name="firstname" id ="firstName" placeholder="First Name"> <br><br>
-        <input type="text" name="lastname" id ="lastName" placeholder="Last Name"><br><br>
-        <input type="email" name="emailID" id ="emailID" placeholder="Email ID"><br> <br>
-        <input type="password" name ="password" id ="password" placeholder="Password"><br><br>
-        <input type="submit" value="Submit"><br>
-    </form>
-
-    <p><a href="user.html">View registered users</a></p>
-
-  </body>
-</html>
-
-<!-- <html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>CRUD task using html js nodejs mysql without AI</title>
-    <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Peoplebook | User directory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "DM Sans", sans-serif;
+            color: #20283d;
+            background: #f5f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * { box-sizing: border-box; }
+        body { min-width: 320px; margin: 0; }
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+        .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+        .topbar { padding: 22px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.03em; }
+        .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: white; background: #635bdb; font-size: 19px; }
+        main { padding: 36px 0 64px; }
+        .intro { margin-bottom: 30px; }
+        .eyebrow { margin: 0 0 8px; color: #635bdb; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        h1, h2 { font-family: "Manrope", sans-serif; letter-spacing: -.04em; }
+        h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); }
+        .subtitle { margin: 9px 0 0; color: #70788b; }
+        .layout { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); align-items: start; gap: 22px; }
+        .card { border: 1px solid #e8ebf2; border-radius: 18px; background: white; box-shadow: 0 8px 30px rgb(34 45 76 / 4%); }
+        .form-card { padding: 25px; }
+        .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        h2 { margin: 0; font-size: 19px; }
+        .card-hint { margin: 7px 0 22px; color: #81899b; font-size: 13px; }
+        .field { display: block; margin: 0 0 15px; }
+        .field span { display: block; margin-bottom: 7px; color: #4f586d; font-size: 13px; font-weight: 600; }
+        .field input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #e0e4ed; border-radius: 9px; outline: none; background: #fff; transition: border-color .18s, box-shadow .18s; }
+        .field input:focus { border-color: #827be9; box-shadow: 0 0 0 3px rgb(99 91 219 / 12%); }
+        .field input::placeholder { color: #a7adbb; }
+        .password-hint { margin: -7px 0 14px; color: #8991a2; font-size: 12px; }
+        .actions { display: flex; gap: 9px; margin-top: 21px; }
+        .button { min-height: 42px; padding: 0 15px; border: 0; border-radius: 9px; font-weight: 700; transition: transform .15s, background .15s; }
+        .button:hover { transform: translateY(-1px); }
+        .button-primary { flex: 1; color: white; background: #635bdb; }
+        .button-primary:hover { background: #5149c5; }
+        .button-secondary { color: #566074; background: #f0f2f7; }
+        .button-small { min-height: 34px; padding: 0 10px; font-size: 12px; }
+        .button-danger { color: #c34552; background: #fff0f1; }
+        .form-status { min-height: 20px; margin: 14px 0 0; color: #586275; font-size: 13px; }
+        .form-status[data-kind="success"] { color: #16835d; }
+        .form-status[data-kind="error"] { color: #c34552; }
+        .directory { min-width: 0; overflow: hidden; }
+        .directory-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px 23px; border-bottom: 1px solid #eef0f5; }
+        .directory-header p { margin: 5px 0 0; color: #81899b; font-size: 13px; }
+        .count { flex: 0 0 auto; padding: 6px 10px; border-radius: 20px; color: #5d56cf; background: #f0efff; font-size: 12px; font-weight: 700; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { padding: 13px 15px; color: #8a91a1; background: #fbfcfe; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+        td { padding: 15px; border-top: 1px solid #f0f1f5; color: #535c70; font-size: 13px; }
+        td:first-child { color: #252d41; font-weight: 600; }
+        .user-name { display: flex; align-items: center; gap: 10px; min-width: 145px; color: #30394f; font-weight: 600; }
+        .avatar { display: grid; width: 33px; height: 33px; flex: 0 0 auto; place-items: center; border-radius: 11px; color: #5d56cf; background: #eeedff; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        .row-actions { display: flex; gap: 7px; }
+        .empty-state { padding: 42px 20px; color: #858da0; text-align: center; font-size: 14px; }
+        .empty-state strong { display: block; margin-bottom: 6px; color: #414a60; font-size: 15px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+        @media (max-width: 760px) {
+            .shell { width: min(100% - 28px, 560px); }
+            main { padding-top: 22px; }
+            .layout { grid-template-columns: 1fr; }
+            .form-card { padding: 21px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <form method="post" id="regId" onsubmit="return validateForm(event)">
-        <input type="text" name="firstName" id="firstName" placeholder="firstname"><br>
-        <input type="text" name="lastName" id="lastName" placeholder="lastname"><br>
-        <input type="email" name="emailId"  id="emailId" placeholder="emailid"><br>
-        <input type="password" name="password" id="password"  placeholder="password"><br>
-        <input type="submit" name="submit" value="submit"><br>
-    
-    </form>
-
-    </body>
-
-</html> -->
+    <header class="topbar">
+        <div class="shell brand"><span class="brand-mark" aria-hidden="true">P</span><span>Peoplebook</span></div>
+    </header>
+    <main class="shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">People directory</p>
+            <h1 id="page-title">Your people, in one place.</h1>
+            <p class="subtitle">Create and manage your user directory with ease.</p>
+        </section>
+        <div class="layout">
+            <section class="card form-card" aria-labelledby="form-title">
+                <div class="card-heading"><h2 id="form-title">Create an account</h2></div>
+                <p class="card-hint" id="form-hint">Add a person to your directory.</p>
+                <form id="userForm" novalidate>
+                    <label class="field" for="firstName"><span>First name</span><input id="firstName" name="firstname" type="text" maxlength="100" autocomplete="given-name" placeholder="e.g. Alex" required></label>
+                    <label class="field" for="lastName"><span>Last name</span><input id="lastName" name="lastname" type="text" maxlength="100" autocomplete="family-name" placeholder="e.g. Morgan" required></label>
+                    <label class="field" for="emailID"><span>Email address</span><input id="emailID" name="emailID" type="email" maxlength="254" autocomplete="email" placeholder="alex@example.com" required></label>
+                    <label class="field" for="password"><span>Password</span><input id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters" required></label>
+                    <p class="password-hint" id="passwordHint">Use at least 8 characters. Passwords are securely hashed.</p>
+                    <div class="actions">
+                        <button class="button button-primary" id="submitButton" type="submit">Create account</button>
+                        <button class="button button-secondary" id="cancelButton" type="button" hidden>Cancel</button>
+                    </div>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+            <section class="card directory" aria-labelledby="directory-title">
+                <header class="directory-header">
+                    <div><h2 id="directory-title">Directory</h2><p id="directoryStatus" role="status" aria-live="polite">Loading people…</p></div>
+                    <span class="count" id="userCount">0 people</span>
+                </header>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState" hidden><strong>No people yet</strong>Create your first account using the form.</div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
